@@ -1,0 +1,561 @@
+<!DOCTYPE HTML>
+
+<html>
+
+<head>
+    <title>Clínica Dental Aranza - Servicios Dentales Integrales</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <style>
+        /* Fondo general con degradado de Gris a Negro */
+        html, body, #page-wrapper {
+            background: linear-gradient(180deg, #3c424a 0%, #1c1f23 50%, #000000 100%) !important;
+            background-attachment: fixed !important;
+            color: #ffffff !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+
+
+    /* Cursor circular azul minimalista */
+    html, body {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><circle cx='12' cy='12' r='6' fill='%2366C6EB' stroke='%23ffffff' stroke-width='2'/></svg>") 12 12, auto;
+    }
+
+    /* Cambia a un círculo más grande al pasar sobre enlaces o tarjetas */
+    a, button, .dental-card, .vmv-box {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9' fill='%231a365d' stroke='%2366C6EB' stroke-width='2'/></svg>") 14 14, pointer;
+    }
+
+
+
+
+        /* Eliminar líneas y bordes blancos entre secciones */
+        body:before, body:after, 
+        #page-wrapper:before, #page-wrapper:after, 
+        #header:before, #header:after,
+        #banner:before, #banner:after,
+        #features:before, #features:after,
+        #main:before, #main:after,
+        #footer:before, #footer:after,
+        section:before, section:after {
+            display: none !important;
+            content: none !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Navbar Sólida 100% Blanca en el Top */
+        #header {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            z-index: 10000 !important;
+            background: #ffffff !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+            padding: 12px 0 !important;
+            margin: 0 !important;
+            border: none !important;
+            height: auto !important;
+        }
+
+        #header .container {
+            padding: 0 !important;
+            margin: 0 auto !important;
+            max-width: 1200px !important;
+            background: #ffffff !important;
+            border: none !important;
+        }
+
+        #header #nav {
+            position: static !important;
+            width: 100% !important;
+            margin: 0 auto !important;
+            padding: 0 !important;
+            background: #ffffff !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+        }
+
+        #header #nav > ul {
+            margin: 0 !important;
+            padding: 0 !important;
+            list-style: none !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 25px !important;
+        }
+
+        #header #nav > ul > li {
+            padding: 0 !important;
+            margin: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+        }
+
+        #header #nav > ul > li > a, 
+        #header #nav > ul > li > a span {
+            color: #1a365d !important;
+            font-weight: 700 !important;
+            font-size: 0.95em !important;
+            text-decoration: none !important;
+            border: none !important;
+            display: inline-flex !important;
+            align-items: center !important;
+        }
+
+        #header #nav > ul > li > a:before {
+            background: #ffffff !important;
+            color: #1a365d !important;
+            border: 2px solid #1a365d !important;
+            box-shadow: none !important;
+            margin-right: 8px !important;
+            transition: all 0.25s ease !important;
+        }
+
+        #header #nav > ul > li > a:hover, 
+        #header #nav > ul > li > a:hover span {
+            color: #0284c7 !important;
+        }
+
+        #header #nav > ul > li > a:hover:before {
+            background: #f0f9ff !important;
+            color: #0284c7 !important;
+            border-color: #0284c7 !important;
+        }
+
+        .dropotron {
+            background: #ffffff !important;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25) !important;
+            border-radius: 8px !important;
+            border: 1px solid #e2e8f0 !important;
+        }
+
+        .dropotron a {
+            color: #1a365d !important;
+            font-weight: 600 !important;
+        }
+
+        .dropotron a:hover {
+            color: #0284c7 !important;
+            background: #f8fafc !important;
+        }
+
+        /* Sección de Inicio / Hero (Ampliada y centrada) */
+        #hero {
+            padding-top: 150px !important;
+            padding-bottom: 70px !important;
+            text-align: center !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 100% !important;
+        }
+
+        .hero-logo-img {
+            max-width: 580px;
+            width: 90%;
+            height: auto;
+            margin: 0 auto 25px auto;
+            display: block;
+        }
+
+        .hero-subtitle {
+            margin: 0 auto !important;
+            color: #66C6EB !important;
+            font-weight: 600 !important;
+            font-size: 1.5em !important;
+            text-align: center !important;
+            letter-spacing: 0.5px;
+        }
+
+        /* Ajuste de colores desvanecidos a Azul Brillante (#66C6EB) */
+        header h2 strong, header h2 b, 
+        #features header h2 strong, 
+        #main header h2 strong,
+        #footer header h2 strong,
+        #footer strong,
+        #footer .icons strong {
+            color: #66C6EB !important;
+            font-weight: 700 !important;
+        }
+
+        /* Tarjetas de Misión, Visión y Valores */
+        .vmv-box {
+            background: rgba(255, 255, 255, 0.08) !important;
+            backdrop-filter: blur(6px);
+            border-radius: 14px;
+            padding: 28px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            height: 100%;
+            transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .vmv-box:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 16px 30px rgba(102, 198, 235, 0.25);
+            border-color: #66C6EB;
+        }
+
+        .vmv-box h3 {
+            color: #66C6EB !important;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .vmv-box p, .vmv-box li {
+            color: #e2e8f0 !important;
+        }
+
+        /* Cards de Servicios */
+        .dental-card {
+            background: #0f2b48 !important;
+            border-radius: 14px;
+            padding: 24px 20px;
+            border: 1px solid rgba(102, 198, 235, 0.25);
+            transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .dental-card h3 {
+            color: #ffffff !important;
+            margin-top: 12px;
+            font-size: 1.25em;
+            font-weight: 700;
+        }
+
+        .dental-card p {
+            color: #e2e8f0 !important;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        .dental-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 16px 30px rgba(102, 198, 235, 0.35);
+            border-color: #66C6EB;
+        }
+
+        .dental-card .image.featured {
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .dental-card img {
+            border-radius: 10px;
+            transition: transform 0.35s ease;
+        }
+
+        .dental-card:hover img {
+            transform: scale(1.04);
+        }
+
+        /* Banner */
+        #banner {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 40px 0 !important;
+            margin: 0 !important;
+        }
+
+        #banner p {
+            font-size: 1.05em !important;
+            line-height: 1.6 !important;
+            color: #e2e8f0 !important;
+            max-width: 750px !important;
+            margin: 0 auto !important;
+            padding: 10px 25px !important;
+        }
+
+        #banner strong {
+            color: #66C6EB !important;
+            font-weight: 700 !important;
+        }
+
+        /* Secciones con fondo transparente */
+        #features, #main, #footer {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #ffffff !important;
+        }
+
+        header p, #footer p, #footer li, #footer a {
+            color: #cbd5e1 !important;
+        }
+
+        /* Estilo contenedor del Mapa de Google */
+        .map-container {
+            margin-top: 35px;
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(102, 198, 235, 0.3);
+        }
+    </style>
+</head>
+
+<body class="homepage is-preload">
+    <div id="page-wrapper">
+
+        <!-- Header / Navbar Blanca Fija Sólida -->
+        <section id="header">
+            <div class="container">
+                <nav id="nav">
+                    <ul>
+                        <li><a class="icon solid fa-home" href="index.html"><span>Inicio</span></a></li>
+                        <li><a class="icon solid fa-info-circle" href="#features"><span>Nosotros</span></a></li>
+                        <li>
+                            <a href="#servicios" class="icon fa-list-alt"><span>Servicios</span></a>
+                            <ul>
+                                <li><a href="#servicios">Consulta general</a></li>
+                                <li><a href="#servicios">Limpieza dental</a></li>
+                                <li><a href="#servicios">Blanqueamiento</a></li>
+                                <li><a href="#servicios">Tratamientos de ortodoncia</a></li>
+                                <li><a href="#servicios">Resinas</a></li>
+                                <li><a href="#servicios">Endodoncias</a></li>
+                                <li><a href="#servicios">Prótesis dental</a></li>
+                                <li><a href="#servicios">Extracción de muelas y cirugías</a></li>
+                            </ul>
+                        </li>
+                        <li><a class="icon solid fa-envelope" href="#footer"><span>Contacto</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Sección de Inicio / Hero (Ampliada) -->
+        <section id="hero">
+            <div class="container">
+                <img src="images/LOGO.png" alt="Logo Clínica Dental Aranza" class="hero-logo-img" />
+                <p class="hero-subtitle">Servicios Dentales Integrales y Estética Dental</p>
+            </div>
+        </section>
+
+       <!-- Features / Misión, Visión y Valores -->
+        <section id="features">
+            <div class="container">
+                <header>
+                    <h2>Bienvenidos a <strong>Clínica Dental Aranza</strong></h2>
+                    <p>Cuidamos de tu sonrisa con profesionalismo, tecnología y calidez humana.</p>
+                </header>
+                
+                <div class="row">
+                    <div class="col-4 col-12-medium">
+                        <div class="vmv-box">
+                            <h3><i class="icon solid fa-bullseye"></i> Misión</h3>
+                            <p>Proporcionar servicios de salud bucal integrales y de alta calidad, utilizando tecnología avanzada y un trato humano excepcional para garantizar la salud, estética y confianza en la sonrisa de cada uno de nuestros pacientes.</p>
+                        </div>
+                    </div>
+                    <div class="col-4 col-12-medium">
+                        <div class="vmv-box">
+                            <h3><i class="icon solid fa-eye"></i> Visión</h3>
+                            <p>Ser la clínica dental de referencia en la región por nuestra excelencia médica, innovación constante en tratamientos estéticos y preventivos, y por consolidar relaciones de confianza duraderas con nuestra comunidad.</p>
+                        </div>
+                    </div>
+                    <div class="col-4 col-12-medium">
+                        <div class="vmv-box">
+                            <h3><i class="icon solid fa-star"></i> Valores</h3>
+                            <ul style="padding-left: 20px; margin: 0;">
+                                <li><strong>Ética y Profesionalismo:</strong> Honestidad en cada diagnóstico.</li>
+                                <li><strong>Empatía:</strong> Cuidado cercano y sin dolor.</li>
+                                <li><strong>Calidad:</strong> Materiales e insumos de primera.</li>
+                                <li><strong>Compromiso:</strong> Con la salud integral de tu sonrisa.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main / Apartado de Servicios -->
+        <section id="main">
+            <div class="container">
+                <header id="servicios">
+                    <h2>Nuestros <strong>Servicios Dentales</strong></h2>
+                    <p>Conoce los tratamientos especializados que tenemos para ti</p>
+                </header>
+                
+                <div class="row">
+                    <!-- Servicio 1 -->
+                    <div class="col-4 col-6-medium col-12-small">
+                        <div class="dental-card">
+                            <a href="#" class="image featured"><img src="images/Tratamiento1.jpg" alt="Consulta y Limpieza" /></a>
+                            <h3>Consulta y Limpieza</h3>
+                            <p>Diagnóstico clínico completo y profilaxis profesional para eliminar sarro, prevenir caries y mantener tus encías sanas.</p>
+                        </div>
+                    </div>
+                    <!-- Servicio 2 -->
+                    <div class="col-4 col-6-medium col-12-small">
+                        <div class="dental-card">
+                            <a href="#" class="image featured"><img src="images/Tratamiento2.jpg" alt="Ortodoncia" /></a>
+                            <h3>Ortodoncia</h3>
+                            <p>Alineación dental estética y funcional mediante aparatología moderna para corregir problemas de mordida.</p>
+                        </div>
+                    </div>
+                    <!-- Servicio 3 -->
+                    <div class="col-4 col-6-medium col-12-small">
+                        <div class="dental-card">
+                            <a href="#" class="image featured"><img src="images/Tratamiento3.jpg" alt="Estética Dental" /></a>
+                            <h3>Blanqueamiento y Resinas</h3>
+                            <p>Devuelve el brillo natural a tus dientes con blanqueamiento avanzado y restauraciones estéticas con resina de alta durabilidad.</p>
+                        </div>
+                    </div>
+                    <!-- Servicio 4 -->
+                    <div class="col-4 col-6-medium col-12-small">
+                        <div class="dental-card">
+                            <a href="#" class="image featured"><img src="images/Tratamiento4.jpg" alt="Endodoncia" /></a>
+                            <h3>Endodoncias</h3>
+                            <p>Tratamientos de conductos seguros y eficaces para salvar piezas dentales afectadas profundamente y eliminar el dolor.</p>
+                        </div>
+                    </div>
+                    <!-- Servicio 5 -->
+                    <div class="col-4 col-6-medium col-12-small">
+                        <div class="dental-card">
+                            <a href="#" class="image featured"><img src="images/Tratamiento5.jpg" alt="Prótesis Dental" /></a>
+                            <h3>Prótesis Dental</h3>
+                            <p>Rehabilitación total o parcial de piezas faltantes para recuperar la función masticatoria y la estética de tu boca.</p>
+                        </div>
+                    </div>
+                    <!-- Servicio 6 -->
+                    <div class="col-4 col-6-medium col-12-small">
+                        <div class="dental-card">
+                            <a href="#" class="image featured"><img src="images/Tratamiento6.jpg" alt="Cirugía Oral" /></a>
+                            <h3>Cirugía y Extracciones</h3>
+                            <p>Extracciones simples y complejas, incluyendo muelas del juicio, realizadas bajo estrictos protocolos de seguridad y confort.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner / Cita destacada -->
+        <section id="banner">
+            <div class="container">
+                <p>¡Agenda tu cita hoy y luce <strong>la sonrisa con la que siempre soñaste</strong>!<br />
+                    Tu salud bucal en manos de expertos.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <section id="footer">
+            <div class="container">
+                <header>
+                    <h2>¿Tienes dudas o quieres agendar una cita? <strong>Ponte en contacto:</strong></h2>
+                </header>
+                <div class="row">
+                    <div class="col-6 col-12-medium">
+                        <section>
+                            <form method="post" action="#">
+                                <div class="row gtr-50">
+                                    <div class="col-6 col-12-small">
+                                        <input name="name" placeholder="Tu Nombre" type="text" />
+                                    </div>
+                                    <div class="col-6 col-12-small">
+                                        <input name="email" placeholder="Tu Correo o Teléfono" type="text" />
+                                    </div>
+                                    <div class="col-12">
+                                        <textarea name="message" placeholder="Escribe tu mensaje o consulta aquí..."></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <a href="#" class="form-button-submit button icon solid fa-envelope">Enviar Mensaje</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                    <div class="col-6 col-12-medium">
+                        <section>
+                            <p>En <strong>Clínica Dental Aranza</strong> nos preocupamos por brindarte una atención cálida y flexible adaptada a tus tiempos.</p>
+                            <div class="row">
+                                <div class="col-6 col-12-small">
+                                    <ul class="icons">
+                                        <li class="icon solid fa-home">
+                                            C. Mariano Urrea #356,<br />
+                                            Gómez Palacio, Dgo.
+                                        </li>
+                                        <li class="icon solid fa-phone">
+                                            871 714 7190 / 871 346 2183
+                                        </li>
+                                        <li class="icon solid fa-envelope">
+                                            <a href="mailto:aranza_clinica@outlook.com">aranza_clinica@outlook.com</a>
+                                        </li>
+                                        <li class="icon brands fa-instagram">
+                                            <a href="https://www.instagram.com/clinica_aranza?exln=bDF5eTd1dWxidmt5" target="_blank">@clinica_aranza</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-6 col-12-small">
+                                    <ul class="icons">
+                                        <li class="icon solid fa-clock" style="margin-bottom: 15px;">
+                                            <strong>Horarios de atención:</strong><br />
+                                            • Lun - Vie: 9:30 am - 1:30 pm y 4:00 pm - 7:00 pm<br />
+                                            • Sábados: 10:00 am - 6:30 pm<br />
+                                            • Domingos: 11:30 am - 2:30 pm
+                                        </li>
+                                        <li class="icon brands fa-facebook-f">
+                                            <a href="https://www.facebook.com/share/1DykmAYEKS/" target="_blank">Dental Aranza</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- Mapa interactivo de Google Maps -->
+<div class="row">
+    <div class="col-12">
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps?q=C.+Mariano+Urrea+356,+Zona+Centro,+35000+G%C3%B3mez+Palacio,+Dgo.&output=embed" 
+                width="100%" 
+                height="320" 
+                style="border:0; border-radius: 12px;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</div>
+
+            </div>
+            <div id="copyright" class="container">
+                <ul class="links">
+                    <li>&copy; Clínica Dental Aranza. Todos los derechos reservados.</li>
+                    <li>Design: <a href="">By Dental Aranza</a></li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/jquery.dropotron.min.js"></script>
+    <script src="assets/js/browser.min.js"></script>
+    <script src="assets/js/breakpoints.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
